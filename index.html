@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clasificación de Palabras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+            font-size: 48px;
+        }
+        button {
+            padding: 20px 30px;
+            margin: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+        button:hover {
+            background-color: #005a9e;
+        }
+        #word, #answer {
+            margin-top: 40px;
+            font-size: 36px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clasificación de Palabras</h1>
+    <button onclick="generateWord()">Mostrar palabra</button>
+    <button onclick="showAnswer()">Mostrar respuesta</button>
+    <div id="word"></div>
+    <div id="answer"></div>
+
+    <script>
+        let words = [];
+        let currentWord = null;
+
+        fetch("palabras_clasificadas.json")
+            .then(response => response.json())
+            .then(data => {
+                words = data;
+            })
+            .catch(error => {
+                console.error("Error al cargar las palabras:", error);
+            });
+
+        function generateWord() {
+            if (words.length === 0) {
+                document.getElementById("word").innerText = "Cargando palabras...";
+                return;
+            }
+            const index = Math.floor(Math.random() * words.length);
+            currentWord = words[index];
+            document.getElementById("word").innerText = "Palabra: " + currentWord.word;
+            document.getElementById("answer").innerText = "";
+        }
+
+        function showAnswer() {
+            if (currentWord) {
+                document.getElementById("answer").innerText =
+                    "Clasificación: " + currentWord.type + "\nSilabeada: " + currentWord.syllables;
+            } else {
+                document.getElementById("answer").innerText = "Primero debes mostrar una palabra.";
+            }
+        }
+    </script>
+</body>
+</html>
